@@ -35,7 +35,18 @@ dio-desafio-pacote-processamento-imagem/
 
 ## Instalação
 
-Instalação padrão (leve, inclui **Pillow** e **NumPy** para redução de dimensionalidade, redimensionamento e I/O):
+Instalação via **TestPyPI**:
+
+```bash
+pip install -i https://test.pypi.org/simple/ processamento-imagem-juanfisicobr
+```
+
+> **Dica:** caso esteja em um ambiente virtual limpo (onde `Pillow` e `numpy` ainda não estejam instalados), adicione `--extra-index-url https://pypi.org/simple/` para resolver as dependências a partir do PyPI oficial:
+> ```bash
+> pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ processamento-imagem-juanfisicobr
+> ```
+
+Instalação via **PyPI** (leve, inclui **Pillow** e **NumPy** para redução de dimensionalidade, redimensionamento e I/O):
 
 ```bash
 pip install processamento-imagem-juanfisicobr
