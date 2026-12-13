@@ -1,20 +1,36 @@
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
-with open("README.md", "r") as f:
+with open("README.md", "r", encoding="utf-8") as f:
     page_description = f.read()
 
-with open("requirements.txt") as f:
-    requirements = f.read().splitlines()
+with open("requirements.txt", "r", encoding="utf-8") as f:
+    requirements = [
+        line.strip()
+        for line in f
+        if line.strip() and not line.strip().startswith("#")
+    ]
 
 setup(
-    name="dio-desafio-pacote-processamento-imagem",
-    version="0.0.10",
-    author="Charles",
-    description="Processamento imagem usando Skimage",
+    name="processamento-imagem-juanfisicobr",
+    version="0.1.0",
+    author="juanfisicobr",
+    description="Pacote de redução de dimensionalidade e processamento de imagens em Python (Desafio DIO)",
     long_description=page_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/charlesfsouza/dio-desafio-pacote-processamento-imagem",
-    packages=find_packages(),
+    url="https://github.com/juanfisicobr/dio-desafio-pacote-processamento-imagem",
+    packages=find_packages(exclude=["tests", "tests.*"]),
     install_requires=requirements,
-    python_requires='>=3.5'
+    extras_require={
+        "avancado": [
+            "scikit-image>=0.19.0",
+            "matplotlib>=3.5.0",
+        ],
+    },
+    license="MIT",
+    classifiers=[
+        "Programming Language :: Python :: 3",
+        "Operating System :: OS Independent",
+        "Topic :: Multimedia :: Graphics",
+    ],
+    python_requires=">=3.8",
 )
